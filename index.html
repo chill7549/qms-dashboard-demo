@@ -23,6 +23,14 @@ body{margin:0; background:#e8ebf2;color:#19233b;font:500 14px/1.45 "Segoe UI","N
 .review-choices a:focus-visible{outline:3px solid #7299e3;outline-offset:1px}
 #review-stage{margin:14px auto;width:calc(100% - 28px);max-width:1640px;box-shadow:0 2px 12px #101b3110,0 0 0 1px #15243b0c;border-radius:12px;overflow:hidden}
 #login-qms-review [data-variant][hidden]{display:none!important}
+@media(min-width:968px){
+  #review-stage{max-width:clamp(940px,calc((100dvh - 84px) * 16 / 9),1920px);aspect-ratio:16/9}
+  .review-inner {max-width:clamp(940px,calc((100dvh - 84px) * 16 / 9),1920px)}
+}
+@media(min-width:968px) and (max-height:615px){
+  .review-tools {padding-block:2px}.review-choices a{padding-block:6px}
+  #review-stage{margin:4px auto;max-width:clamp(940px,calc((100dvh - 46px) * 16 / 9),1920px)}
+}
 @media(max-width:980px){.review-choices a{padding:8px 10px}.review-inner small{display:none}.review-inner{justify-content:center}.review-tools{padding:8px}.review-inner strong{font-size:14px}}
 @media(max-width:790px){.review-inner{display:block}.review-inner strong,.review-inner small{display:none}.review-choices{gap:4px}.review-choices a{flex:1;padding:9px 4px;gap:5px;font-size:12px}.review-choices a span{display:none}#review-stage{width:100%;margin:0 auto;border-radius:0}.review-tools{padding:6px 5px}}
 @media(max-width:440px){.review-choices a{font-size:11.5px;flex:auto;flex-direction:column;gap:3px;padding:5px 3px}.review-choices a b{width:17px;height:17px;font-size:10px;border-radius:4px}}
@@ -842,6 +850,121 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 }
 #login-qms-review .qms .chart .cp { max-width:42px; }
 #login-qms-review .qa .trendtop .saving { gap:4px; }
+/* The application is the 16:9 surface. Comparison controls stay outside it. */
+@container (min-width:940px) {
+  #login-qms-review .qms .page {
+    --stage:56.25cqw; --bar:4.65cqw; --g:1.18cqw; --p:1.55cqw; --s:2.05cqw;
+    height:var(--stage); aspect-ratio:16/9;
+  }
+  #login-qms-review .qms .content { padding-bottom:1.75cqw; }
+  #login-qms-review .qms .heading { padding-top:1.45cqw; padding-bottom:.2cqw; }
+  #login-qms-review .qms h1 { font-size:clamp(21px,2.08cqw,36px); }
+  #login-qms-review .qms .top { height:var(--bar); flex-shrink:0; }
+  #login-qms-review .qms .panel { padding-block:1.36cqw; }
+  #login-qms-review .qa .side .logo { flex-shrink:0; }
+  #login-qms-review .qa .navhead { margin:1.04cqw 1.06cqw .43cqw; }
+  #login-qms-review .qa .navrow { height:2.91cqw; margin-bottom:.09cqw; }
+  #login-qms-review .qa .sidefoot { margin-top:.45cqw; padding:.85cqw .42cqw; }
+  #login-qms-review .qa .sidefoot .avatar { width:clamp(29px,2.5cqw,40px);height:clamp(29px,2.5cqw,40px); }
+  #login-qms-review .qa .trendtop { padding:.68cqw 0 .44cqw; }
+  #login-qms-review .qa .trendtop .lgnum { line-height:1.17; }
+  #login-qms-review .qa .chart { min-height:8.7cqw; margin-top:.65cqw; }
+  #login-qms-review .qa .mixbody { padding:.68cqw 0; }
+  #login-qms-review .qa .ring { width:min(47%,13.35cqw); }
+  #login-qms-review .qa .mixrow { padding:.59cqw 0; }
+  #login-qms-review .qa .insight { padding:.7cqw 5px; }
+  #login-qms-review .qa .tasks .workrows { margin-top:.64cqw; }
+  #login-qms-review .qa .wrow { padding-block:.48cqw; }
+  #login-qms-review .qa .brief { gap:.8cqw; }
+  #login-qms-review .qa .deadlines { margin-top:.68cqw; padding:.7cqw 0; }
+  #login-qms-review .qa .notices { padding-top:.85cqw; }
+  #login-qms-review .qa .notices .panelhead { margin-bottom:.25cqw; }
+  #login-qms-review .qa .notices .annitem { padding:.48cqw 0; }
+  #login-qms-review .qb .bgrid .worklist { padding-block:1.23cqw .87cqw; }
+  #login-qms-review .qb .summaryrow .hero { padding-block:1.52cqw; }
+  #login-qms-review .qb .approval { padding-block:1.26cqw; gap:.27cqw; }
+  #login-qms-review .qb .hero .heronum { gap:.25cqw; }
+  #login-qms-review .qb .heronum .num { font-size:5.1cqw; }
+  #login-qms-review .qb .approval .paperart { width:35%; max-height:93%; }
+  #login-qms-review .qb .tabsq { padding:.85cqw 0; }
+  #login-qms-review .qb .tabsq button { padding:.39cqw .78cqw; }
+  #login-qms-review .qb .bside .panel { padding:1.35cqw 1.6cqw; gap:.75cqw; }
+  #login-qms-review .qb .bside .annitem { padding:.68cqw 0; }
+  #login-qms-review .qb .bside .day { gap:.48cqw; padding:.52cqw 0; }
+  #login-qms-review .qb .deadline { padding:.68cqw .6cqw; }
+  #login-qms-review .qms .listhead { height:2.5cqw; }
+  #login-qms-review .qms .tr { min-height:3.36cqw; }
+  #login-qms-review .qms .pager { padding-top:.56cqw; }
+  #login-qms-review .qms .pager button { height:clamp(23px,1.95cqw,32px); width:clamp(24px,2cqw,34px); }
+  #login-qms-review .qc .kpi { padding:1.27cqw 1.5cqw;gap:1.04cqw; }
+  #login-qms-review .qc .bars { min-height:12.5cqw; margin-top:1.87cqw; }
+  #login-qms-review .qc .csummary { margin-top:1cqw; }
+  #login-qms-review .qc .phase { gap:.95cqw; }
+  #login-qms-review .qc .phase .phaselist { gap:1cqw; }
+  #login-qms-review .qc .phase .phasebar { gap:.52cqw; }
+  #login-qms-review .qc .footrow { padding-block:1.05cqw; }
+  #login-qms-review .qc .railnav { padding-top:1.3cqw; gap:.7cqw; }
+  #login-qms-review .qc .railbutton { padding:.72cqw 0; }
+  #login-qms-review .qd .flow { padding:1.38cqw 2.22cqw; }
+  #login-qms-review .qd .flow .segments { margin:1.02cqw 0 .8cqw; }
+  #login-qms-review .qd .boardhead { margin-top:.1cqw; }
+  #login-qms-review .qd .lane { padding:1.05cqw; gap:.88cqw; }
+  #login-qms-review .qd .job { min-height:6.3cqw; padding:.85cqw 1.1cqw; gap:.38cqw; }
+  #login-qms-review .qd .job .jobfoot { margin-top:.15cqw; }
+  #login-qms-review .qd .listmode { padding-block:.45cqw .8cqw; }
+  #login-qms-review .qd .listmode .tr { min-height:3.25cqw; }
+  #login-qms-review .qd .dmetrics button { gap:.44cqw; padding-bottom:4px; }
+  #login-qms-review .qd .dmetrics .num { line-height:1.18; }
+}
+@container (min-width:940px) and (max-width:1199px) {
+  #login-qms-review .qms .page { --h:clamp(15px,1.5cqw,18px); --p:1.38cqw; --g:1.05cqw; }
+  #login-qms-review .qms .heading { padding-top:1.12cqw; padding-bottom:.12cqw; }
+  #login-qms-review .qms .panel { padding-block:1.18cqw; }
+  #login-qms-review .qa .navhead { margin:.81cqw .93cqw .31cqw; }
+  #login-qms-review .qa .navrow { height:2.87cqw; font-size:12.3px; }
+  #login-qms-review .qa .navrow .ico { width:16px;height:16px; }
+  #login-qms-review .qa .sidefoot { padding:.6cqw .2cqw; }
+  #login-qms-review .qa .period button { padding:2px 8px; }
+  #login-qms-review .qa .trendtop .lgnum { font-size:3.08cqw; }
+  #login-qms-review .qa .mixbody { padding:.4cqw 0; }
+  #login-qms-review .qa .mixrow { padding:.46cqw 0; }
+  #login-qms-review .qa .wrow .square { width:33px; height:33px; }
+  #login-qms-review .qa .wrow h3 { font-size:13px; margin-bottom:1px; }
+  #login-qms-review .qa .brief { gap:.42cqw; }
+  #login-qms-review .qa .brief .plain { padding-block:2px; }
+  #login-qms-review .qa .brief .annitem { padding:.4cqw 0; }
+  #login-qms-review .qa .deadlines { padding:.52cqw 0; }
+  #login-qms-review .qb .bgrid .worklist { padding-block:1.04cqw .7cqw; }
+  #login-qms-review .qb .worklist .plain { padding-block:1px; }
+  #login-qms-review .qb .tabsq { padding:.68cqw 0; }
+  #login-qms-review .qb .bside .panel { padding:1.25cqw; }
+  #login-qms-review .qb .summaryrow .hero { padding-block:1.18cqw; }
+  #login-qms-review .qb .approval { padding-block:.92cqw; }
+  #login-qms-review .qb .approval .num { font-size:3.28cqw; }
+  #login-qms-review .qb .hero .unitbars span { height:4.1cqw; }
+  #login-qms-review .qms .tr .badge { padding:3px 7px; }
+  #login-qms-review .qc .railbutton { padding:.6cqw 0;gap:4px; }
+  #login-qms-review .qc .phase .all { padding:.73cqw; }
+  #login-qms-review .qc .bars { margin-top:2.55cqw; }
+  #login-qms-review .qd .switch button { padding:4px 10px; }
+  #login-qms-review .qd .job { padding:.68cqw 1cqw; gap:.25cqw; }
+  #login-qms-review .qd .lane { gap:.66cqw; }
+  #login-qms-review .qd .flow .segments { margin:.68cqw 0; height:1.6cqw; }
+  #login-qms-review .qd .dmetrics .square { width:29px;height:29px; }
+  #login-qms-review .qd .dmetrics .num { font-size:22px; }
+  #login-qms-review .qd .listmode { padding-block:.38cqw .58cqw; }
+  #login-qms-review .qd .dmetrics button { gap:.3cqw; }
+}
+@container (min-width:940px) and (max-width:1010px) {
+  #login-qms-review .qa .wrow { padding-block:.22cqw; }
+  #login-qms-review .qa .brief .annitem { padding:.28cqw 0; }
+  #login-qms-review .qa .brief .panelhead { min-height:0; }
+  #login-qms-review .qa .tasks .workrows { margin-top:.36cqw; }
+  #login-qms-review .qa .panel { padding-block:.98cqw; }
+  #login-qms-review .qa .mixrow { padding:.36cqw 0; }
+  #login-qms-review .qa .tasks .wrow .small { font-size:11px; }
+  #login-qms-review .qa .searchbox { padding-block:6px; }
+}
 </style>
 <!-- ISC License
 
